@@ -1,0 +1,163 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// To switch to PostgreSQL:
+// 1. Change provider to "postgresql"
+// 2. Change url to env("DATABASE_URL")
+// 3. Ensure your DATABASE_URL is set in .env (e.g., postgresql://user:pass@localhost:5432/medmate)
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  passwordHash String
+  role         String        // "ADMIN", "DOCTOR", "RECEPTIONIST", "PATIENT"
+  firstName    String
+  lastName     String
+  phone        String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  doctor       Doctor?
+  patient      Patient?
+  notifications Notification[]
+  auditLogs    AuditLog[]
+}
+
+model Department {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  doctors     Doctor[]
+}
+
+model Doctor {
+  id             String          @id @default(uuid())
+  userId         String          @unique
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  departmentId   String
+  department     Department      @relation(fields: [departmentId], references: [id])
+  specialization String
+  schedule       String          // JSON string representation of schedule, e.g., '{"Monday":["09:00-13:00"]}'
+  isAvailable    Boolean         @default(true)
+  appointments   Appointment[]
+  medicalRecords MedicalRecord[]
+  prescriptions  Prescription[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
+model Patient {
+  id               String          @id @default(uuid())
+  userId           String          @unique
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dateOfBirth      DateTime
+  gender           String
+  bloodType        String?
+  allergies        String?
+  emergencyName    String
+  emergencyPhone   String
+  address          String?
+  medicalHistory   String?
+  appointments     Appointment[]
+  medicalRecords   MedicalRecord[]
+  prescriptions    Prescription[]
+  reports          Report[]
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+}
+
+model Appointment {
+  id             String         @id @default(uuid())
+  patientId      String
+  patient        Patient        @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctorId       String
+  doctor         Doctor         @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  dateTime       DateTime
+  reason         String
+  status         String         @default("PENDING") // "PENDING", "CONFIRMED", "CANCELLED", "COMPLETED"
+  notes          String?
+  medicalRecord  MedicalRecord?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model MedicalRecord {
+  id            String         @id @default(uuid())
+  patientId     String
+  patient       Patient        @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctorId      String
+  doctor        Doctor         @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  appointmentId String?        @unique
+  appointment   Appointment?   @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  diagnosis     String
+  notes         String?
+  type          String         @default("CLINICAL_NOTE") // "DIAGNOSIS", "PRESCRIPTION", "CLINICAL_NOTE"
+  prescriptions Prescription[]
+  reports       Report[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Prescription {
+  id              String         @id @default(uuid())
+  medicalRecordId String?
+  medicalRecord   MedicalRecord? @relation(fields: [medicalRecordId], references: [id], onDelete: SetNull)
+  patientId       String
+  patient         Patient        @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctorId        String
+  doctor          Doctor         @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  medication      String
+  dosage          String
+  frequency       String
+  duration        String
+  notes           String?
+  status          String         @default("ACTIVE") // "ACTIVE", "DISCONTINUED", "COMPLETED"
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model Report {
+  id              String         @id @default(uuid())
+  medicalRecordId String?
+  medicalRecord   MedicalRecord? @relation(fields: [medicalRecordId], references: [id], onDelete: SetNull)
+  patientId       String
+  patient         Patient        @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  title           String
+  type            String         // "LAB", "IMAGING", "OTHER"
+  filePath        String
+  fileType        String
+  uploadedBy      String         // Name or ID of doctor/receptionist who uploaded it
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      String   // "APPOINTMENT", "PRESCRIPTION", "REPORT", "GENERAL"
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  details   String
+  ipAddress String?
+  createdAt DateTime @default(now())
+}

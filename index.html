@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MedMate - Modern Healthcare Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #0f3ea3;
+      --primary-light: #345790;
+      --primary-pale: #cdf9ff;
+      --secondary: #14af8e;
+      --secondary-light: #a7f3d0;
+      --accent: #9a95ff;
+      --dark: #192332;
+      --darker: #0f172a;
+      --light: #f8fafc;
+      --lighter: #f9fafb;
+      --gray: #a1adbe;
+      --gray-light: #e2e8f0;
+      --white: #ffffff;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--darker);
+      line-height: 1.6;
+      background-color: var(--lighter);
+      overflow-x: hidden;
+    }
+
+    /* Navigation */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      background-color: var(--white);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo i {
+      color: var(--secondary);
+      font-size: 24px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    nav a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      bottom: -5px;
+      left: 0;
+      transition: width 0.3s;
+    }
+
+    nav a:hover:after {
+      width: 100%;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn {
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn i {
+      font-size: 14px;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--gray-light);
+      color: var(--dark);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-pale);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+    }
+
+    .btn-primary:hover {
+      background-color: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      background: linear-gradient(135deg, var(--primary-pale) 0%, var(--white) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--primary-light) 0%, rgba(59, 130, 246, 0) 70%);
+      opacity: 0.4;
+      z-index: 0;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--secondary-light) 0%, rgba(167, 243, 208, 0) 70%);
+      opacity: 0.3;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 60px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      color: var(--darker);
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: var(--dark);
+      max-width: 700px;
+      margin: 0 auto 40px;
+      font-weight: 400;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 60px;
+      justify-content: center;
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: rgb(197, 239, 245);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-secondary:hover {
+      background-color: #0d9f6e;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(13, 159, 110, 0.3);
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      border-radius: 16px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255,255,255,0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Role Selection Section */
+    .role-selection {
+      padding: 100px 5%;
+      background-color: var(--white);
+      text-align: center;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      margin-bottom: 20px;
+      color: var(--darker);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--gray);
+      max-width: 700px;
+      margin: 0 auto 60px;
+      font-size: 18px;
+    }
+
+    .role-cards {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .role-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+      transition: all 0.4s ease;
+      border: 1px solid var(--gray-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .role-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      border-color: var(--primary-light);
+    }
+
+    .role-icon {
+      width: 80px;
+      height: 80px;
+      background-color: var(--primary-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      color: var(--primary);
+      font-size: 32px;
+    }
+
+    .role-card h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: var(--darker);
+    }
+
+    .role-card p {
+      color: var(--gray);
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    /* Features Section */
+    .features {
+      padding: 100px 5%;
+      background-color: var(--lighter);
+      position: relative;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background-color: var(--white);
+      border-radius: 16px;
+      padding: 40px 30px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.04);
+      transition: all 0.4s ease;
+      border: 1px solid var(--gray-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+      border-color: var(--primary-light);
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      background-color: var(--primary-pale);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+      color: var(--primary);
+      font-size: 24px;
+    }
+
+    .feature-card h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: var(--darker);
+    }
+
+    .feature-card p {
+      color: var(--gray);
+      font-size: 16px;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      padding: 100px 5%;
+      background-color: var(--white);
+      text-align: center;
+    }
+
+    .testimonial-card {
+      background: var(--lighter);
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .testimonial-text {
+      font-size: 20px;
+      font-style: italic;
+      color: var(--dark);
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+
+    .testimonial-author {
+      font-weight: 600;
+      color: var(--darker);
+    }
+
+    .testimonial-role {
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    /* CTA Section */
+    .cta {
+      padding: 100px 5%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: white;
+      text-align: center;
+    }
+
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      max-width: 600px;
+      margin: 0 auto 40px;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    .btn-white {
+      background-color: rgb(200, 252, 249);
+      color: var(--primary);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .btn-white:hover {
+      background-color: rgba(185, 255, 254, 0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--darker);
+      color: white;
+      padding: 80px 5% 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto 40px;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo i {
+      color: var(--secondary);
+    }
+
+    .footer-about {
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-links a {
+      color: var(--gray);
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    .social-links a:hover {
+      color: white;
+    }
+
+    .footer-column h4 {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: var(--light);
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column li {
+      margin-bottom: 12px;
+    }
+
+    .footer-column a {
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-column a i {
+      font-size: 14px;
+      width: 20px;
+    }
+
+    .footer-column a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid #334155;
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 48px;
+      }
+      
+      .section-title {
+        font-size: 36px;
+      }
+
+      .role-cards {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 15px 5%;
+      }
+      
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+      
+      .hero {
+        padding: 80px 5% 60px;
+      }
+      
+      .hero h1 {
+        font-size: 36px;
+      }
+      
+      .hero p {
+        font-size: 18px;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header>
+    <div class="logo">
+      <i class="fas fa-heartbeat"></i>
+      MedMate
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Resources</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </nav>
+    <div class="nav-buttons">
+      <a href="auth/login.html" class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Login</a>
+      <a href="auth/signup.html" class="btn btn-primary"><i class="fas fa-user-plus"></i> Sign Up</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>MedMate</h1>
+      <p>MedMate revolutionizes medical records management with intuitive design, ironclad security, and seamless collaboration for healthcare providers and patients alike.</p>
+      <div class="hero-buttons">
+        <a href="auth/signup.html" class="btn btn-primary"><i class="fas fa-rocket"></i> Get Started</a>
+      </div>
+    </div>
+    <img src="blob:https://chatgpt.com/2d5c9e7e-a556-438b-a134-5ddacccd9eba">
+  </section>
+
+  <!-- Role Selection Section -->
+  <section class="role-selection">
+    <h2 class="section-title">Join MedMate As</h2>
+    <p class="section-subtitle">Select your role to experience tailored healthcare solutions</p>
+    
+    <div class="role-cards">
+      <div class="role-card">
+        <div class="role-icon">
+          <i class="fas fa-user-injured"></i>
+        </div>
+        <h3>Patient</h3>
+        <p>Take control of your health records, appointments, and prescriptions in one secure platform.</p>
+        <div class="role-actions">
+          <a href="auth/login.html" class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Patient Login</a>
+          <a href="auth/signup.html" class="btn btn-primary"><i class="fas fa-user-plus"></i> Patient Sign Up</a>
+        </div>
+      </div>
+      
+      <div class="role-card">
+        <div class="role-icon">
+          <i class="fas fa-user-md"></i>
+        </div>
+        <h3>Healthcare Provider</h3>
+        <p>Streamline your practice with powerful tools for patient management and medical records.</p>
+        <div class="role-actions">
+          <a href="auth/login_doctor.html" class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Doctor Login</a>
+          <a href="auth/signup_doctor.html" class="btn btn-primary"><i class="fas fa-user-plus"></i> Doctor Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2 class="section-title">Designed for Healthcare Excellence</h2>
+    <p class="section-subtitle">Everything you need to manage patient records efficiently while focusing on what matters most - patient care.</p>
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-file-medical"></i>
+        </div>
+        <h3>Comprehensive Records</h3>
+        <p>Secure, organized patient records with instant access. HIPAA compliant storage for all medical history, lab results, and imaging.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-prescription-bottle-alt"></i>
+        </div>
+        <h3>Smart Prescriptions</h3>
+        <p>Digital prescriptions with pharmacy integration and allergy alerts. Track medication history and automate refill requests.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-calendar-check"></i>
+        </div>
+        <h3>Appointment Management</h3>
+        <p>Automated scheduling with reminders and waitlist management. Syncs with provider calendars and sends patient notifications.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-video"></i>
+        </div>
+        <h3>Integrated Telehealth</h3>
+        <p>Built-in video consultations with secure messaging and screen sharing. Connect with patients remotely when needed.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-file-invoice-dollar"></i>
+        </div>
+        <h3>Billing & Insurance</h3>
+        <p>Streamlined billing with insurance verification and electronic claims submission. Reduce administrative overhead and errors.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h3>Analytics</h3>
+        <p>Visualize metrics and patient trends with customizable dashboards. Make data-driven decisions for your practice.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials">
+    <h2 class="section-title">Trusted by Healthcare Professionals</h2>
+    <p class="section-subtitle">Join thousands of providers who transformed their practice with MedMate</p>
+    
+    <div class="testimonial-card">
+      <p class="testimonial-text">"MedMate has reduced our administrative workload by 60% while improving patient satisfaction scores. The intuitive interface means our staff needed minimal training to get up and running."</p>
+      <div class="testimonial-author">Dr. Sarah Chen</div>
+      <div class="testimonial-role">Family Medicine Specialist, Boston Medical Group</div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <h2>Ready to Transform Your Healthcare Experience?</h2>
+    <p>Join the healthcare revolution with MedMate's modern, secure, and intuitive medical records platform.</p>
+    <div style="display: flex; gap: 15px; justify-content: center;">
+      <a href="auth/signup.html" class="btn btn-white"><i class="fas fa-user-injured"></i> Sign Up as Patient</a>
+      <a href="auth/signup_doctor.html" class="btn btn-white"><i class="fas fa-user-md"></i> Sign Up as Provider</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-column">
+        <div class="footer-logo">
+          <i class="fas fa-heartbeat"></i>
+          MedMate
+        </div>
+        <p class="footer-about">Modernizing healthcare through intuitive technology.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Features</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Updates</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Webinars</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> About</a></li>
+       
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+      
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MedMate. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
